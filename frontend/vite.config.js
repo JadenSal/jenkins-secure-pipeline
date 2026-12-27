@@ -8,5 +8,13 @@ export default defineConfig({
     strictPort: true,
     proxy: { '/api': 'http://localhost:8080' }
   },
-  test: { environment: 'jsdom' }
+  test: {
+    environment: 'jsdom',
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.jsx'],
+      exclude: ['src/main.jsx', 'src/**/*.test.jsx'],
+      reporter: ['text', ['lcov', { projectRoot: '..' }]]
+    }
+  }
 })
